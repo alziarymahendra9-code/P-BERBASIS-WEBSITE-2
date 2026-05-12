@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Warung lexzy | Transaksi Tunai & Non-Tunai</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins untuk kesan modern & bersih -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(145deg, #fef9e6 0%, #fff7ed 100%);
+            color: #2d1b0c;
+            line-height: 1.4;
+            padding: 2rem 1.5rem;
+        }
+
+        /* container utama */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.2), 0 3px 8px rgba(0,0,0,0.05);
+            overflow: hidden;
+            padding: 2rem 2rem 1.5rem 2rem;
+            transition: all 0.2s;
+        }
+
+        /* header / judul utama */
+        .brand {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px dashed #ffb347;
+            padding-bottom: 1rem;
+        }
+        .brand h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #c25b1a, #f39c12);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+        .brand p {
+            font-size: 0.9rem;
+            color: #b45f2b;
+            font-weight: 500;
+            margin-top: 0.25rem;
+        }
+
+        /* dua kolom utama */
+        .two-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0 2rem 0;
+        }
+        .card {
+            flex: 1;
+            background: white;
+            border-radius: 32px;
+            padding: 1.8rem;
+            box-shadow: 0 12px 24px -12px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid #ffe0b5;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 24px 36px -16px rgba(0,0,0,0.12);
+            border-color: #ffcd94;
+        }
+        .card h2 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 6px solid #f39c12;
+            padding-left: 1rem;
+        }
+        .card h2 i {
+            color: #f39c12;
+            font-size: 1.8rem;
+        }
+        .card p, .list-nontunai p {
+            color: #4a321c;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        .highlight {
+            background: #fff1e0;
+            padding: 0.8rem 1rem;
+            border-radius: 24px;
+            margin: 1rem 0;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .btn-warung {
+            display: inline-block;
+            background: #e67e22;
+            color: white;
+            font-weight: 600;
+            padding: 0.7rem 1.6rem;
+            border-radius: 40px;
+            text-decoration: none;
+            margin-top: 1.2rem;
+            transition: background 0.2s;
+            box-shadow: 0 6px 14px rgba(230,126,34,0.3);
+        }
+        .btn-warung:hover {
+            background: #cf711f;
+            transform: scale(0.98);
+        }
+
+        /* daftar metode pembayaran non-tunai (grid) */
+        .metode-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0 0.8rem 0;
+        }
+        .metode-item {
+            background: #fef7e8;
+            border-radius: 60px;
+            padding: 0.6rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            border: 1px solid #ffdfb3;
+        }
+        .metode-item i {
+            font-size: 1.4rem;
+            width: 28px;
+            color: #f39c12;
+        }
+        .metode-item span {
+            color: #3b2a1a;
+        }
+        .lainnya {
+            background: #fff4e6;
+            font-style: italic;
+            border-style: dashed;
+        }
+
+        /* bagian benefit / sambutan */
+        .benefit-box {
+            background: linear-gradient(120deg, #ffefdb, #fff2e2);
+            border-radius: 32px;
+            padding: 1.3rem 2rem;
+            margin: 1.5rem 0 2rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        .benefit-text {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .benefit-text i {
+            color: #e67e22;
+            margin-right: 8px;
+        }
+        .badge {
+            background: #e67e22;
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 100px;
+            font-weight: 600;
+        }
+
+        /* footer copyright */
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 2px dotted #ffcf9a;
+            font-size: 0.85rem;
+            color: #b67b42;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .footer small {
+            font-weight: 500;
+        }
+        .footer i {
+            margin: 0 4px;
+        }
+
+        /* Responsive */
+        @media (max-width: 780px) {
+            body {
+                padding: 1rem;
+            }
+            .container {
+                padding: 1.5rem;
+            }
+            .card h2 {
+                font-size: 1.5rem;
+            }
+            .brand h1 {
+                font-size: 2rem;
+            }
+            .metode-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            }
+        }
+        @media (max-width: 580px) {
+            .two-columns {
+                flex-direction: column;
+            }
+            .benefit-box {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        hr {
+            margin: 0.5rem 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, #ffe0b5, transparent);
+        }
+        .delivery-note {
+            background-color: #faf0e1;
+            border-radius: 36px;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.85rem;
+            text-align: center;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="brand">
+        <h1>🍲 Warung lexzy</h1>
+        <p>Rasa bahagia dari setiap hidangan</p>
+    </div>
+
+    <div class="two-columns">
+        <!-- Bagian Transaksi Tunai -->
+        <div class="card">
+            <h2><i class="fas fa-money-bill-wave"></i> Tunai</h2>
+            <p><strong>✅ Langsung di warung kami</strong> — nikmati suasana hangat dan pelayanan ramah.</p>
+            <div class="highlight">
+                <i class="fas fa-store"></i>   Kunjungi warung lexzy dan dapatkan <strong>benefit menarik</strong> setiap transaksi tunai!
+            </div>
+            <p>📍 Buka setiap hari • Suasana nyaman • Gratis sambal 🍛</p>
+            <a href="#" class="btn-warung"><i class="fas fa-map-marker-alt"></i>  Lihat Lokasi Warung</a>
+        </div>
+
+        <!-- Bagian Transaksi Non-Tunai -->
+        <div class="card">
+            <h2><i class="fas fa-mobile-alt"></i> Non Tunai</h2>
+            <p><strong>⚡ Pembayaran digital & transfer bank</strong> — lebih praktis, cepat, dan aman.</p>
+            <div class="highlight">
+                <i class="fas fa-truck"></i>   Pengiriman barang dari transaksi non tunai akan dilakukan melalui <strong>layanan Delivery Order</strong> (antar ke rumah / kantor).
+            </div>
+            <div>
+                <p style="margin: 0.8rem 0 0.4rem 0; font-weight: 600;"><i class="fas fa-credit-card"></i>  Berikut layanan transaksi non tunai di warung kami :</p>
+                <div class="metode-grid">
+                    <div class="metode-item"><i class="fas fa-university"></i> <span>Transfer Bank</span></div>
+                    <div class="metode-item"><i class="fas fa-qrcode"></i> <span>Scan QRIS</span></div>
+                    <div class="metode-item"><i class="fab fa-android"></i> <span>DANA</span></div>
+                    <div class="metode-item"><i class="fab fa-shopify"></i> <span>ShopeePay</span></div>
+                    <div class="metode-item"><i class="fas fa-wallet"></i> <span>OVO</span></div>
+                    <div class="metode-item"><i class="fas fa-credit-card"></i> <span>DOKU</span></div>
+                    <div class="metode-item"><i class="fab fa-google-pay"></i> <span>GoPay</span></div>
+                    <div class="metode-item lainnya"><i class="fas fa-ellipsis-h"></i> <span>Dan lain-lain</span></div>
+                </div>
+                <p style="font-size: 0.8rem; margin-top: 12px; color: #b4622a;"><i class="far fa-clock"></i>   Transaksi non tunai via e-wallet / bank langsung diproses, kurir akan mengantar pesanan Anda.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Benefit tambahan dan layanan popup -->
+    <div class="benefit-box">
+        <div class="benefit-text">
+            <i class="fas fa-gift"></i>  ✨ Setiap transaksi (tunai & non tunai) dapat poin kepuasan ✨
+        </div>
+        <div class="badge">
+            <i class="fas fa-percent"></i>  Promo mingguan
+        </div>
+    </div>
+
+    <!-- Penjelasan metode layanan delivery order dan bank/e-wallet -->
+    <div class="delivery-note">
+        <i class="fas fa-motorcycle"></i>  <strong>Pengiriman via Delivery Order</strong> — Untuk pembayaran non tunai (Transfer Bank, QRIS, Dana, Shopeepay, OVO, DOKU, Gopay & lainnya), 
+        pesanan akan segera diantar oleh kurir mitra kami. Nikmati makanan favorit tanpa keluar rumah! 🏠🍽️
+    </div>
+
+    <!-- Pesan penutup : Happy Food & Eat, Copyright -->
+    <div class="footer">
+        <small><i class="fas fa-heart" style="color: #e67e22;"></i>  Happy Food & Happy Eat</small>
+        <small><i class="far fa-copyright"></i>  lexzy 2026 • Warung lexzy</small>
+        <small><i class="fas fa-store-alt"></i>  Warung lexzy : rasa, kehangatan, kebahagiaan</small>
+    </div>
+</div>
+
+<!-- sedikit interaktif vibe: ketika klik tombol lokasi bisa alert -->
+<script>
+    // Hanya untuk memberikan sentuhan interaktif (tidak mengganggu konten utama)
+    const btnLocation = document.querySelector('.btn-warung');
+    if(btnLocation) {
+        btnLocation.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('📍 Warung lexzy berada di Jl. Bahagia No. 88, sekitar pasar tradisional. Datang langsung untuk pengalaman tunai atau order online via non-tunai!');
+        });
+    }
+
+    // Memberi sedikit efek pada item metode grid (opsional)
+    const metodeItems = document.querySelectorAll('.metode-item');
+    metodeItems.forEach(item => {
+        item.addEventListener('mouseenter', () => {
+            item.style.backgroundColor = '#fff1da';
+            item.style.transform = 'scale(1.02)';
+            item.style.transition = '0.1s';
+        });
+        item.addEventListener('mouseleave', () => {
+            item.style.backgroundColor = '';
+            item.style.transform = 'scale(1)';
+        });
+    });
+</script>
+</body>
+</html>

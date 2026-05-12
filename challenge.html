@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Stok Tersedia Hari Ini - Warung lexzy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Helvetica Neue', 'Noto Sans', sans-serif;
+        }
+
+        body {
+            background: #f8f5f0;
+            color: #2c2418;
+            padding: 1.5rem;
+            line-height: 1.5;
+        }
+
+        /* Container utama */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* Header dengan judul utama */
+        .hero {
+            background: linear-gradient(135deg, #ff9a3c 0%, #d45e2b 100%);
+            padding: 2rem 2rem 1.8rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            letter-spacing: -0.3px;
+            font-weight: 800;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            word-break: keep-all;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Navigasi bar (Halaman Utama | Transaksi | Hubungi Kami) */
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            background: white;
+            padding: 0.9rem 1rem;
+            border-bottom: 2px solid #ffd8b5;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #b45f2b;
+            transition: all 0.2s;
+            padding: 0.3rem 0.6rem;
+            border-radius: 40px;
+        }
+
+        .nav-links a:hover {
+            background: #fdebd0;
+            color: #a3421a;
+            transform: translateY(-2px);
+        }
+
+        /* Daftar paket menu */
+        .menu-section {
+            padding: 2rem 2rem 1.5rem 2rem;
+        }
+
+        .menu-category {
+            margin-bottom: 2.8rem;
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            border-left: 7px solid #ff9a3c;
+            padding-left: 1rem;
+            margin-bottom: 1.2rem;
+            color: #2f2a24;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-title span {
+            background: #ffeedd;
+            font-size: 1rem;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+
+        /* grid menu */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .menu-item {
+            background: #fefaf5;
+            border-radius: 20px;
+            padding: 0.8rem 1.2rem;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            flex-wrap: wrap;
+            border: 1px solid #ffe0c0;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .menu-item:hover {
+            background: #fff7ef;
+            border-color: #ffc491;
+            transform: scale(0.98);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.03);
+        }
+
+        .menu-code {
+            font-weight: 800;
+            background: #ffdec2;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #a24012;
+            letter-spacing: 0.3px;
+        }
+
+        .menu-name {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #2f2a24;
+            flex: 1;
+        }
+
+        /* Styling khusus untuk sublist seperti i, ii, iii tapi tetap rapi */
+        .menu-item .menu-code {
+            min-width: 38px;
+            text-align: center;
+        }
+
+        /* info pemesanan */
+        .order-info {
+            background: #fef3e8;
+            margin: 0.5rem 2rem 2rem 2rem;
+            border-radius: 28px;
+            padding: 1.4rem 1.8rem;
+            text-align: center;
+            border: 1px solid #ffe0bb;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .order-info p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #8b4c2c;
+        }
+
+        .order-info .highlight {
+            background: #fff0e0;
+            padding: 0.4rem 0.9rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: normal;
+        }
+
+        .btn-web {
+            display: inline-block;
+            background: #ff8822;
+            color: white;
+            padding: 0.6rem 1.6rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 700;
+            margin: 0.8rem 0.4rem 0;
+            transition: 0.2s;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-web:hover {
+            background: #e56e1a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(221, 107, 32, 0.2);
+        }
+
+        .contact-link {
+            color: #d45e2b;
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: 1px dashed #d45e2b;
+        }
+
+        /* footer */
+        .footer {
+            background: #f5ede4;
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.85rem;
+            color: #6b4a32;
+            border-top: 1px solid #ffe0cb;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .menu-section {
+                padding: 1.2rem;
+            }
+            .order-info {
+                margin: 0.5rem 1rem 1.5rem 1rem;
+                padding: 1rem;
+            }
+            .category-title {
+                font-size: 1.5rem;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+            .nav-links a {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* sentuhan untuk daftar menu yang panjang (sayur, minuman) */
+        .menu-item-flex {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Hero / Judul utama -->
+    <div class="hero">
+        <h1>🍱 Stok Yang Tersedia Hari Ini</h1>
+        <p>Menu fresh & langsung dari dapur kami • terbatas setiap harinya</p>
+    </div>
+
+    <!-- Navigasi sesuai permintaan: Halaman Utama | Transaksi | Hubungi Kami -->
+    <div class="nav-links">
+        <a href="#">🏠 Halaman Utama</a>
+        <a href="#">📋 Transaksi</a>
+        <a href="#">📞 Hubungi Kami</a>
+    </div>
+
+    <!-- Daftar Paket Menu -->
+    <div class="menu-section">
+        <!-- Paket Nasi -->
+        <div class="menu-category">
+            <div class="category-title">
+                🍚 Paket Nasi <span>5 varian</span>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item"><span class="menu-code">a.</span><span class="menu-name">Nasi Putih</span></div>
+                <div class="menu-item"><span class="menu-code">b.</span><span class="menu-name">Nasi Merah</span></div>
+                <div class="menu-item"><span class="menu-code">c.</span><span class="menu-name">Nasi Jagung</span></div>
+                <div class="menu-item"><span class="menu-code">d.</span><span class="menu-name">Nasi Uduk</span></div>
+                <div class="menu-item"><span class="menu-code">e.</span><span class="menu-name">Nasi Kuning</span></div>
+            </div>
+        </div>
+
+        <!-- Paket Sayur (dengan huruf besar A-F) -->
+        <div class="menu-category">
+            <div class="category-title">
+                🥬 Paket Sayur <span>6 pilihan lezat</span>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item"><span class="menu-code">A.</span><span class="menu-name">Sayur Lodeh</span></div>
+                <div class="menu-item"><span class="menu-code">B.</span><span class="menu-name">Sayur Bayam</span></div>
+                <div class="menu-item"><span class="menu-code">C.</span><span class="menu-name">Sayur Rawon</span></div>
+                <div class="menu-item"><span class="menu-code">D.</span><span class="menu-name">Sayur Kari Ayam</span></div>
+                <div class="menu-item"><span class="menu-code">E.</span><span class="menu-name">Sayur Gulai Kambing</span></div>
+                <div class="menu-item"><span class="menu-code">F.</span><span class="menu-name">Sayur Asem</span></div>
+            </div>
+        </div>
+
+        <!-- Paket Minuman (i, ii, iii, iv, v) -->
+        <div class="menu-category">
+            <div class="category-title">
+                🧃 Paket Minuman <span>segar & nikmat</span>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item"><span class="menu-code">i.</span><span class="menu-name">Aneka Jus</span></div>
+                <div class="menu-item"><span class="menu-code">ii.</span><span class="menu-name">Aneka Es</span></div>
+                <div class="menu-item"><span class="menu-code">iii.</span><span class="menu-name">Aneka Kopi</span></div>
+                <div class="menu-item"><span class="menu-code">iv.</span><span class="menu-name">Aneka Susu</span></div>
+                <div class="menu-item"><span class="menu-code">v.</span><span class="menu-name">Minuman Berkarbonasi</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Silahkan Pesan Online (Link Web atau Hubungi Kontak) -->
+    <div class="order-info">
+        <p>✨ Silahkan Pesan Secara Online Melalui Link Web atau Hubungi Kontak Yang Tersedia ✨</p>
+        <div style="margin-top: 0.9rem;">
+            <a href="#" class="btn-web">🌐 Pesan via Web (Online)</a>
+            <a href="#" class="btn-web">📱 Hubungi Kami via WhatsApp</a>
+        </div>
+        <div class="highlight">
+            📞 Kontak: +62 82118350217| 📧 warung.lexzy@menu.com
+        </div>
+    </div>
+
+    <!-- Footer sesuai instruksi "Dibuat oleh : Nama masing-masing" -->
+    <div class="footer">
+        Dibuat oleh : Tim Warunglexzy &nbsp;|&nbsp; Nama masing-masing (Developer)
+    </div>
+</div>
+
+<!-- sedikit interaktif opsional: console tidak mengganggu, hanya placeholder -->
+<script>
+    // Interaksi kecil sesuaikan tampilan, tidak merusak struktur asli
+    (function() {
+        // menambahkan event click pada tombol navigasi & link untuk pengalaman demo (tanpa routing)
+        const navLinks = document.querySelectorAll('.nav-links a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const text = link.innerText.trim();
+                if(text.includes('Halaman Utama')) {
+                    alert("📍 Halaman Utama — Semua stok dan menu tersedia hari ini!");
+                } else if(text.includes('Transaksi')) {
+                    alert("🧾 Halaman Transaksi: Silakan pilih menu via tombol 'Pesan via Web' untuk melakukan pemesanan.");
+                } else if(text.includes('Hubungi Kami')) {
+                    alert("📞 Hubungi Kami: +62 82118350217 atau email warung.lexzy@menu.com / WhatsApp chat");
+                }
+            });
+        });
+
+        // event untuk tombol pesan online / WhatsApp memberikan umpan balik simulasi.
+        const webBtn = document.querySelector('.btn-web:first-child');
+        const waBtn = document.querySelectorAll('.btn-web')[1];
+        if(webBtn) {
+            webBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert("🌐 Anda akan diarahkan ke halaman pemesanan online (demo). Silakan memilih paket nasi, sayur, atau minuman.");
+            });
+        }
+        if(waBtn) {
+            waBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert("📱 Hubungi kami via WhatsApp: klik link berikut (demo) wa.me/6282118350217?text=Halo%20saya%20ingin%20pesan%20menu");
+            });
+        }
+
+        // sentuhan kecil untuk menampilkan ketersediaan pada item menu (optional)
+        console.log("Stok Tersedia Hari Ini — website sesuai dengan daftar paket menu (Nasi, Sayur, Minuman)");
+    })();
+</script>
+</body>
+</html>
